@@ -1,11 +1,89 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import MenuItem from "../components/MenuItem.astro";
+import Layout from "../layouts/Layout.astro";
+import "../styles/global.css";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const bestDishesExamples = [
+  {
+    title: "Tacos al pastor",
+    description:
+      "Deliciosos tacos con carne de cerdo marinada en achiote y especias, servidos con piña, cebolla y cilantro.",
+  },
+  {
+    title: "Enchiladas verdes",
+    description:
+      "Tortillas rellenas de pollo deshebrado, bañadas en salsa verde de tomatillo y acompañadas de crema y queso fresco.",
+  },
+  {
+    title: "Chiles en nogada",
+    description:
+      "Pimientos poblanos rellenos de picadillo de carne y frutas, cubiertos con una salsa de nuez y adornados con granada y perejil.",
+  },
+  {
+    title: "Pozole rojo",
+    description:
+      "Sopa tradicional hecha con maíz hominy, carne de cerdo, chiles rojos y acompañada de lechuga, rábanos, cebolla y orégano.",
+  },
+];
+
+const allDishesExamples = [
+  ...bestDishesExamples,
+  {
+    title: "Quesadillas de flor de calabaza",
+    description:
+      "Tortillas rellenas de flor de calabaza y queso Oaxaca, servidas con salsa verde y crema.",
+  },
+  {
+    title: "Mole poblano",
+    description:
+      "Pechuga de pollo bañada en una rica salsa de mole hecha con chiles, chocolate y especias, acompañada de arroz y frijoles.",
+  },
+  {
+    title: "Ceviche de camarón",
+    description:
+      "Camarones frescos marinados en jugo de limón con jitomate, cebolla, cilantro y aguacate, servidos con tostadas.",
+  },
+  {
+    title: "Tamales oaxaqueños",
+    description:
+      "Tamales envueltos en hojas de plátano, rellenos de mole negro y acompañados de salsa y crema.",
+  },
+];
 ---
 
 <Layout>
-	<Welcome />
+  <header class="bg-orange-300">
+    <h1 class="text-2xl font-extrabold p-12 text-center">Menú</h1>
+  </header>
+
+  <section class="py-8 space-y-2">
+    <h2 class="text-xl font-bold text-center">Mejores platillos</h2>
+    <div class="grid grid-cols-2 gap-2 px-4">
+      {
+        bestDishesExamples.map((dish) => (
+          <MenuItem title={dish.title} description={dish.description} />
+        ))
+      }
+    </div>
+  </section>
+
+  <nav>
+    <ul class="flex mx-4 space-x-4">
+      <li class="border-b-2 font-semibold border-b-red-500">Todos</li>
+      <li>Entradas</li>
+      <li>Platos principales</li>
+      <li>Postres</li>
+    </ul>
+  </nav>
+
+  <section class="my-12">
+    <h2 class="text-xl font-bold text-center">Todos los platillos</h2>
+    <div class="grid grid-cols-2 gap-2 px-4">
+      {
+        allDishesExamples.map((dish) => (
+          <MenuItem title={dish.title} description={dish.description} />
+        ))
+      }
+    </div>
+  </section>
 </Layout>
